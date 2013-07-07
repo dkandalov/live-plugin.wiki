@@ -4,4 +4,5 @@ Changes:
  - **experimental support for Scala and Clojure plugins** (plugin.scala and plugin.clj; see LivePlugin Toolwindow -> Settings -> Languages Support). It's based on scala/clojure repl and is limited to one file. Please note that Scala might need more permgen space that IntelliJ has by default, increase it if needed. 
 
 Scala example: https://gist.github.com/dkandalov/5921340
+
 Clojure example: https://gist.github.com/dkandalov/5943754
