@@ -1,5 +1,7 @@
 This is a mini-plugin for IntelliJ which adds Google search results to auto-complete menu. Absolutely useless and hipster thing to do but still a lot of fun.
+
 ![](https://github.com/dkandalov/live-plugin/wiki/charsAutoComplete.png)
+
 ![](https://github.com/dkandalov/live-plugin/wiki/suggestionsAutoComplete.png)
 
 (This source code can be executed inside this plugin https://github.com/dkandalov/live-plugin)
