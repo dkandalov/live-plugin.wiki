@@ -4,6 +4,8 @@ This is a mini-plugin for IntelliJ which adds Google search results to auto-comp
 
 ![](https://github.com/dkandalov/live-plugin/wiki/suggestionsAutoComplete.png)
 
+![](https://github.com/dkandalov/live-plugin/wiki/protectedAutoComplete.png)
+
 (This source code can be executed inside this plugin https://github.com/dkandalov/live-plugin)
 ```groovy
 import com.intellij.codeInsight.completion.*
