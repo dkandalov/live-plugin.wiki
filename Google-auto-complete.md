@@ -86,9 +86,10 @@ static List<String> googleSuggestionsFor(String text) {
 }
 
 static String lastWord(int offset, CharSequence text) {
-	def i = (offset-1..0).find{!Character.isLetter(text.charAt(it))}
+	def i = (offset..0).find{!Character.isLetter(text.charAt(it))}
 	if (i == null) i = 0 else i++
-	text[i..offset-1]
+	if (i > offset) ""
+	else text.subSequence(i, offset).toString()
 }
 
 static String toCamelHumps(String s) {
