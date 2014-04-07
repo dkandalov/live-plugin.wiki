@@ -1,10 +1,12 @@
-This is a mini-plugin for IntelliJ which adds Google search results to auto-complete menu. Absolutely useless and hipster thing to do but still a lot of fun.
+This is a mini-plugin for IntelliJ which adds Google search results to auto-complete menu. Absolutely useless and hipster thing to do but still a lot of fun. The main point though is that auto-completion contributors can be added and modified at runtime.
 
 ![](https://github.com/dkandalov/live-plugin/wiki/charsAutoComplete.png)
 
 ![](https://github.com/dkandalov/live-plugin/wiki/suggestionsAutoComplete.png)
 
-(This source code can be executed inside this plugin https://github.com/dkandalov/live-plugin)
+![](https://github.com/dkandalov/live-plugin/wiki/protectedAutoComplete.png)
+
+(Source code can be executed inside this plugin https://github.com/dkandalov/live-plugin)
 ```groovy
 import com.intellij.codeInsight.completion.*
 import com.intellij.codeInsight.lookup.LookupElementBuilder
@@ -84,9 +86,10 @@ static List<String> googleSuggestionsFor(String text) {
 }
 
 static String lastWord(int offset, CharSequence text) {
-	def i = (offset-1..0).find{!Character.isLetter(text.charAt(it))}
+	def i = (offset..0).find{!Character.isLetter(text.charAt(it))}
 	if (i == null) i = 0 else i++
-	text[i..offset-1]
+	if (i > offset) ""
+	else text.subSequence(i, offset).toString()
 }
 
 static String toCamelHumps(String s) {
