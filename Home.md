@@ -1,1 +1,1 @@
-Welcome to the intellij_eval wiki!
+Nothing here. Please see readme.md.
