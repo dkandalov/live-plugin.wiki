@@ -29,7 +29,7 @@ changeGlobalVar("codeGlance"){ previousPlugin ->
 }
 show("Reloaded CodeGlancePlugin")
 ```
-- make code changes to properly dispose the plugin (e.g. see [diffs for Code Glance](https://github.com/dkandalov/CodeGlance/commit/a5323b26e9c1634d677649c289be6149bd987281)
+- make code changes to properly dispose the plugin (e.g. see [diffs for Code Glance](https://github.com/dkandalov/CodeGlance/commit/a5323b26e9c1634d677649c289be6149bd987281))
 - load it as a liveplugin (alt + C, E). If something is not working, check initialization or disposal of plugin.
 
 That's it. And the whole point obviously is to shorten feedback loop by avoid IDE restarts.
