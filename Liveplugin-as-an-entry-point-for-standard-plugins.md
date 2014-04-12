@@ -3,9 +3,9 @@ Even though [liveplugin](https://github.com/dkandalov/live-plugin) uses Groovy i
 As an example I partially did it for Code Glance plugin, you can see source code in [this Code Glance fork](https://github.com/dkandalov/CodeGlance).
 
 These are the steps:
-- checkout source code into folder with liveplugins (e.g. ~/Library/Application Support/IntelliJIdea13/live-plugins/CodeGlance)
+- checkout source code into folder with liveplugins (e.g. ```~/Library/Application Support/IntelliJIdea13/live-plugins/CodeGlance```)
 - configure jar file generation on compilation. Project Settings -> Artifacts -> Add Jar From project modules with dependencies. Tick "Build on make" checkbox.
-- create plugin.groovy with content like this (in a way this code duplicates content of plugin.xml because you need load/reload the same components):
+- create ```plugin.groovy``` with content like this (in a way this code duplicates content of plugin.xml because you need load/reload the same components):
 ```groovy
 import net.vektah.codeglance.CodeGlancePlugin
 
