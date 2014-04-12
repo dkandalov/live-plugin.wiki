@@ -1,4 +1,4 @@
-Even though [liveplugin](https://github.com/dkandalov/live-plugin) uses Groovy it is possible to use it for (re)loading plugins written in any other JVM language. In particular with existing plugins written in Java. The trick is to compile and pack Java code into jar and use ```// add-to-classpath``` in plugin.groovy to add jar to classpath.
+Even though [liveplugin](https://github.com/dkandalov/live-plugin) uses Groovy for plugin code it is possible to use liveplugin for (re)loading plugins written in any other JVM language. In particular with existing plugins written in Java. The trick is to compile/pack output into jar and use ```// add-to-classpath``` in plugin.groovy to add jar to classpath.
 
 As an example I partially did it for Code Glance plugin, you can see source code in [this Code Glance fork](https://github.com/dkandalov/CodeGlance).
 
