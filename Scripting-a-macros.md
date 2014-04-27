@@ -35,7 +35,7 @@ if (searchForActions) {
 	show(allActionIds().findAll{ it.toLowerCase().contains("project") })
 	show(allActionClasses().findAll{ it.simpleName.toLowerCase().contains("project") })
 
-	// Once the action id or class is found, it can be invoked like this:
+	// Once the action id or class is found, action can be invoked like this:
 	actionById("ActivateProjectToolWindow").actionPerformed(anActionEvent())
 	return
 }
