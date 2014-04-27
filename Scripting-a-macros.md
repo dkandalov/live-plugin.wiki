@@ -1,6 +1,6 @@
-Almost all user actions in IntelliJ are implemented as objects of
+Almost all user actions in IntelliJ are implemented as
 [AnAction](https://github.com/JetBrains/intellij-community/blob/master/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java)
-interface (including basic things like moving a cursor or deleting character).
+objects (including basic things like moving a cursor or deleting character).
 This means it is possible to simulate any user action in a script.
 Similar to recording a macros (Edit -> Macros) but more flexible.
 
