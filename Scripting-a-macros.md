@@ -8,6 +8,8 @@ The example below shows how to find action id, class and instance.
 It also automates enterprise best practice of null pointer driven development
 (write some multi-threaded code with exceptions, make it fail, fix until it works, add more exceptions).
 
+![](https://github.com/dkandalov/live-plugin/wiki/npe-oh-no.png)
+
 ```groovy
 import com.intellij.execution.*
 import com.intellij.execution.executors.DefaultRunExecutor
