@@ -6,7 +6,7 @@ Similar to recording a macros (Edit -> Macros) but more flexible.
 
 The example below shows how to find action by id or class and invoke it.
 It also automates enterprise best practice of Null Pointer Driven Development
-(write some multi-threaded code with exceptions, make it randomly fail, fix until it works, add more exceptions).
+(write some multi-threaded code with exceptions, see it randomly fail, fix until it works, add more exceptions).
 
 ![](https://github.com/dkandalov/live-plugin/wiki/npe-oh-no.png)
 
