@@ -56,7 +56,7 @@ doInBackground {
 }
 
 
-// there is no "Run" action for each run configuration, therefore has to be done in code
+// there is no "Run" action for each run configuration, so the only way is to do it in code
 def runConfiguration(String configurationName) {
 	def settings = RunManager.getInstance(project).allSettings.find{ it.name.contains(configurationName) }
 	ProgramRunnerUtil.executeConfiguration(project, settings, DefaultRunExecutor.runExecutorInstance)
