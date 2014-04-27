@@ -114,7 +114,7 @@ class ConsoleListener {
 	}
 
 	def listen(Closure callback) {
-		def inputFilterProvider = changeGlobalVar("myConsoleFilter") { lastInputFilterProvider ->
+		def inputFilterProvider = changeGlobalVar(id) { lastInputFilterProvider ->
 			if (lastInputFilterProvider != null && extensionPoint.hasExtension(lastInputFilterProvider)) {
 				extensionPoint.unregisterExtension(lastInputFilterProvider)
 			}
@@ -135,7 +135,7 @@ class ConsoleListener {
 	}
 
 	def shutdown() {
-		def lastInputFilterProvider = removeGlobalVar("myConsoleFilter")
+		def lastInputFilterProvider = removeGlobalVar(id)
 		if (lastInputFilterProvider != null && extensionPoint.hasExtension(lastInputFilterProvider)) {
 			extensionPoint.unregisterExtension(lastInputFilterProvider)
 		}
