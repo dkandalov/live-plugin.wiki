@@ -2,7 +2,7 @@ Almost all user actions in IntelliJ are implemented as
 [AnAction](https://github.com/JetBrains/intellij-community/blob/master/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java)
 objects (including basic things like moving a cursor or deleting character).
 This means it is possible to simulate any user action in a script.
-Similar to recording a macros (Edit -> Macros) but more flexible.
+It is similar to recording a macros (Edit -> Macros) but more flexible.
 
 The example below shows how to find action by id or class and invoke it.
 It also automates enterprise best practice of Null Pointer Driven Development
