@@ -5,7 +5,7 @@ This means it is possible to simulate any user action in a script.
 Similar to recording a macros (Edit -> Macros) but more flexible.
 
 The example below shows how to find action id, class and instance.
-It also automates enterprise best practice of null pointer driven development
+It also automates enterprise best practice of Null Pointer Driven Development
 (write some multi-threaded code with exceptions, make it fail, fix until it works, add more exceptions).
 
 ![](https://github.com/dkandalov/live-plugin/wiki/npe-oh-no.png)
