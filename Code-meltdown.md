@@ -5,5 +5,5 @@ What is the purpose? Sorry, there is no purpose (except that it's the first Inte
 You can find source code in [this gist](https://gist.github.com/dkandalov/2361d5a12b0d29bfdb59)
 and run it using [live-plugin](https://github.com/dkandalov/live-plugin).
 
-(<a href="http://twitter.com/home?status=IntelliJ plugin to make your code fall: https://github.com/dkandalov/live-plugin/wiki/Code-meltdown /cc @dmitrykandalov">Tweet this.</a>)
 ![](https://github.com/dkandalov/live-plugin/wiki/code-meltdown.gif)
+(<a href="http://twitter.com/home?status=IntelliJ plugin to make your code fall: https://github.com/dkandalov/live-plugin/wiki/Code-meltdown /cc @dmitrykandalov">Tweet this.</a>)
