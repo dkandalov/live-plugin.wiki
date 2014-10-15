@@ -1,12 +1,14 @@
-Almost all user actions in IntelliJ are implemented as objects of
+Almost all user actions in IntelliJ are implemented as
 [AnAction](https://github.com/JetBrains/intellij-community/blob/master/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java)
-interface (including basic things like moving a cursor or deleting character).
+objects (including basic things like moving a cursor or deleting character).
 This means it is possible to simulate any user action in a script.
-Similar to recording a macros (Edit -> Macros) but more flexible.
+It is similar to recording a macros (Edit -> Macros) but more flexible.
 
-The example below shows how to find action id, class and instance.
-It also automates enterprise best practice of null pointer driven development
-(write some multi-threaded code with exceptions, make it fail, fix until it works, add more exceptions).
+The example below shows how to find action by id or class and invoke it.
+It also automates enterprise best practice of Null Pointer Driven Development
+(write some multi-threaded code with exceptions, see it randomly fail, fix until it works, add more exceptions).
+
+![](https://github.com/dkandalov/live-plugin/wiki/npe-oh-no.png)
 
 ```groovy
 import com.intellij.execution.*
@@ -33,7 +35,7 @@ if (searchForActions) {
 	show(allActionIds().findAll{ it.toLowerCase().contains("project") })
 	show(allActionClasses().findAll{ it.simpleName.toLowerCase().contains("project") })
 
-	// Once the action id or class is found, it can be invoked like this:
+	// Once the action id or class is found, action can be invoked like this:
 	actionById("ActivateProjectToolWindow").actionPerformed(anActionEvent())
 	return
 }
@@ -54,7 +56,7 @@ doInBackground {
 }
 
 
-// there is no "Run" action for each run configuration, therefore has to be done in code
+// there is no "Run" action for each run configuration, so the only way is to do it in code
 def runConfiguration(String configurationName) {
 	def settings = RunManager.getInstance(project).allSettings.find{ it.name.contains(configurationName) }
 	ProgramRunnerUtil.executeConfiguration(project, settings, DefaultRunExecutor.runExecutorInstance)
@@ -112,7 +114,7 @@ class ConsoleListener {
 	}
 
 	def listen(Closure callback) {
-		def inputFilterProvider = changeGlobalVar("myConsoleFilter") { lastInputFilterProvider ->
+		def inputFilterProvider = changeGlobalVar(id) { lastInputFilterProvider ->
 			if (lastInputFilterProvider != null && extensionPoint.hasExtension(lastInputFilterProvider)) {
 				extensionPoint.unregisterExtension(lastInputFilterProvider)
 			}
@@ -133,7 +135,7 @@ class ConsoleListener {
 	}
 
 	def shutdown() {
-		def lastInputFilterProvider = removeGlobalVar("myConsoleFilter")
+		def lastInputFilterProvider = removeGlobalVar(id)
 		if (lastInputFilterProvider != null && extensionPoint.hasExtension(lastInputFilterProvider)) {
 			extensionPoint.unregisterExtension(lastInputFilterProvider)
 		}

@@ -1,1 +1,1 @@
-Nothing here. Please see readme.md.
+Nothing here. Please see readme.md or [pages](https://github.com/dkandalov/live-plugin/wiki/_pages).
