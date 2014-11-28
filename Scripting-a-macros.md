@@ -59,6 +59,11 @@ doInBackground {
 // there is no "Run" action for each run configuration, so the only way is to do it in code
 def runConfiguration(String configurationName) {
 	def settings = RunManager.getInstance(project).allSettings.find{ it.name.contains(configurationName) }
+	if (settings == null) {
+		show("There is no run configuration: <b>${configurationName}</b>.<br/>" +
+				"Please create one or change source code to use some other configuration.")
+		return
+	}
 	ProgramRunnerUtil.executeConfiguration(project, settings, DefaultRunExecutor.runExecutorInstance)
 }
 
