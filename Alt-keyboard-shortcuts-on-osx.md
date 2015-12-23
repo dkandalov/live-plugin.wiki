@@ -1,6 +1,6 @@
 ### The problem
 Starting from JDK7 ``alt+...`` keyboard shortcuts don't work properly on **OSX**.
-In particular, default shortcuts to run ``alt+C, alt+E`` and test ``alt+C, alt+E`` LivePlugins don't work in editor.
+In particular, default shortcuts to run ``alt+C, alt+E`` and test ``alt+C, alt+T`` LivePlugins don't work in editor.
 You can find more detailed description in this issue [IDEA-111466](https://youtrack.jetbrains.com/issue/IDEA-111466).
 
 
