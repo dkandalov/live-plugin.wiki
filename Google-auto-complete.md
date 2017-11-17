@@ -30,9 +30,9 @@ import static com.intellij.codeInsight.completion.CompletionType.*
 if (isIdeStartup) return
 
 registerCompletionContributor("googleCompletion", BASIC, psiElement()) { parameters, context, result ->
-	def text = lastWord(parameters.offset, parameters.lookup.editor.document.charsSequence)
+	def text = lastWord(parameters.offset, parameters.editor.document.charsSequence)
 	if (!text.empty) {
-		def suggestions = googleSuggestionsFor(text).collect{toCamelHumps(it)}
+		def suggestions = googleSuggestionsFor(text).collect{ toCamelHumps(it) }
 		result.addAllElements(suggestions.collect{ LookupElementBuilder.create(it) })
 	}
 }
@@ -56,7 +56,7 @@ static resetCompletionContributorCache() {
 	// (see com.intellij.openapi.util.KeyedExtensionCollector#forKey)
 	def field = KeyedExtensionCollector.class.getDeclaredField("myCache")
 	field.accessible = true
-	field.get(CompletionContributor.MyExtensionPointManager.INSTANCE).clear()
+	field.get(CompletionContributor.INSTANCE).clear()
 }
 
 static createContributorEP(CompletionType completionType, ElementPattern elementPattern, Closure callback) {
@@ -80,7 +80,7 @@ static createContributorEP(CompletionType completionType, ElementPattern element
 }
 
 static List<String> googleSuggestionsFor(String text) {
-	text = URLEncoder.encode(text)
+	text = URLEncoder.encode(text, "UTF-8")
 	def json = "http://suggestqueries.google.com/complete/search?client=firefox&q=$text".toURL().text
 	new JsonSlurper().parseText(json)[1].toList()
 }
