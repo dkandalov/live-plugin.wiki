@@ -5,7 +5,8 @@ The main point is that it's possible to add console extension points at runtime
 For example, consider this test and its output (really useful!):
 ![](https://github.com/dkandalov/live-plugin/wiki/console-grep.png)
 
-The source code (also as [gist](https://gist.github.com/dkandalov/10068485)) is below. To execute it you'll need to install https://github.com/dkandalov/live-plugin and copy-paste it as a new live plugin.
+The source code (also as [gist](https://gist.github.com/dkandalov/10068485)) is below.
+To execute it you'll need to install https://github.com/dkandalov/live-plugin and copy-paste it as a new live plugin.
 ```groovy
 import com.intellij.execution.filters.ConsoleInputFilterProvider
 import com.intellij.execution.filters.InputFilter
