@@ -49,13 +49,6 @@ static List<String> googleSuggestionsFor(String text) {
     new JsonSlurper().parseText(json)[1].toList()
 }
 
-static String lastWord(int offset, CharSequence text) {
-    def i = (offset..0).find { !Character.isLetter(text.charAt(it)) }
-    if (i == null) i = 0 else i++
-    if (i > offset) ""
-    else text.subSequence(i, offset).toString()
-}
-
 static String toCamelHumps(String s) {
     def i = s.indexOf(" ")
     if (i == -1) s
