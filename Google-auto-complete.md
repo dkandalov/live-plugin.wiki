@@ -1,7 +1,7 @@
 This is a mini-plugin for IntelliJ IDEs that adds Google search results to the auto-complete menu. It's not particularly useful (and such a hipster thing to do) but it can be a lot of fun. I guess this could be called "AI" these days 🤷 
 
 The main point to confirm that auto-completion contributors can be added and modified at runtime.
-Unfortunately, the completion is not always working so please let me know if you can fix it.
+Unfortunately, the completion is not always working as expected so please let me know if you can fix it.
 
 ![](https://github.com/dkandalov/live-plugin/wiki/charsAutoComplete.png)
 
