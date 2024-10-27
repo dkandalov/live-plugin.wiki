@@ -1,4 +1,6 @@
-This is a mini-plugin for IntelliJ which adds Google search results to auto-complete menu. Absolutely useless and hipster thing to do but still a lot of fun. The main point though is that auto-completion contributors can be added and modified at runtime.
+This is a mini-plugin for IntelliJ IDEs that adds Google search results to the auto-complete menu. It's not particularly useful (and such a hipster thing to do) but it can be a lot of fun. I guess this could be called "AI" these days 🤷 
+
+The main point though to confirm that auto-completion contributors can be added and modified at runtime.
 
 ![](https://github.com/dkandalov/live-plugin/wiki/charsAutoComplete.png)
 
@@ -6,7 +8,6 @@ This is a mini-plugin for IntelliJ which adds Google search results to auto-comp
 
 ![](https://github.com/dkandalov/live-plugin/wiki/protectedAutoComplete.png)
 
-(Source code can be executed inside this plugin https://github.com/dkandalov/live-plugin)
 ```kotlin
 import com.google.gson.Gson
 import com.google.gson.JsonArray
