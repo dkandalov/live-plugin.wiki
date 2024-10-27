@@ -32,7 +32,6 @@ if (!isIdeStartup) {
     registerCompletionContributor(language, BASIC, psiElement(), pluginDisposable) { _, _, result ->
         result.addAllElements(
             findSuggestionsFor(result.prefixMatcher.prefix)
-                .also(::show)
                 .map { LookupElementBuilder.create(it.toCamelCase()) }
         )
     }
