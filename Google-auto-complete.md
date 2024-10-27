@@ -7,55 +7,64 @@ This is a mini-plugin for IntelliJ which adds Google search results to auto-comp
 ![](https://github.com/dkandalov/live-plugin/wiki/protectedAutoComplete.png)
 
 (Source code can be executed inside this plugin https://github.com/dkandalov/live-plugin)
-```groovy
+```kotlin
+import com.google.gson.Gson
+import com.google.gson.JsonArray
 import com.intellij.codeInsight.completion.*
+import com.intellij.codeInsight.completion.CompletionType.BASIC
 import com.intellij.codeInsight.lookup.LookupElementBuilder
 import com.intellij.lang.Language
+import com.intellij.lang.LanguageExtension
 import com.intellij.openapi.Disposable
 import com.intellij.patterns.ElementPattern
+import com.intellij.patterns.PlatformPatterns.psiElement
+import com.intellij.psi.PsiElement
 import com.intellij.util.ProcessingContext
-import groovy.json.JsonSlurper
-import org.jetbrains.annotations.NotNull
+import liveplugin.PluginUtil.show
+import liveplugin.getStaticField
+import java.net.URL
+import java.net.URLEncoder
 
-import static com.intellij.codeInsight.completion.CompletionType.BASIC
-import static com.intellij.patterns.PlatformPatterns.psiElement
-import static liveplugin.PluginUtil.show
-
-if (isIdeStartup) return
-
-def groovy = Language.findLanguageByID("Groovy")
-registerCompletionContributor(groovy, BASIC, psiElement(), pluginDisposable) { parameters, context, CompletionResultSet result ->
-    def suggestions = googleSuggestionsFor(result.prefixMatcher.prefix).collect { toCamelHumps(it) }
-    result.addAllElements(suggestions.collect { LookupElementBuilder.create(it) })
+if (!isIdeStartup) {
+    val language = Language.findLanguageByID("kotlin")!!
+    registerCompletionContributor(language, BASIC, psiElement(), pluginDisposable) { _, _, result ->
+        result.addAllElements(
+            findSuggestionsFor(result.prefixMatcher.prefix)
+                .also(::show)
+                .map { LookupElementBuilder.create(it.toCamelCase()) }
+        )
+    }
+    show("Loaded auto-completion contributor")
 }
-show("Loaded auto-completion contributors")
 
+fun registerCompletionContributor(
+    language: Language,
+    completionType: CompletionType,
+    elementPattern: ElementPattern<PsiElement>,
+    disposable: Disposable,
+    callback: (CompletionParameters, ProcessingContext, CompletionResultSet) -> Unit
+) {
+    val languageExtension = CompletionContributor::class.java.getStaticField<LanguageExtension<CompletionContributor>>("INSTANCE")
+//    languageExtension.clearCache()
 
-static registerCompletionContributor(Language language, CompletionType completionType, ElementPattern elementPattern, Disposable disposable, Closure callback) {
-    CompletionContributor.INSTANCE.clearCache()
-
-    def contributor = new CompletionContributor() {}
-    contributor.extend(completionType, elementPattern, new CompletionProvider<CompletionParameters>() {
-        @Override protected void addCompletions(@NotNull CompletionParameters parameters, ProcessingContext context, @NotNull CompletionResultSet result) {
+    val contributor = object : CompletionContributor() {}
+    contributor.extend(completionType, elementPattern, object : CompletionProvider<CompletionParameters>() {
+        override fun addCompletions(parameters: CompletionParameters, context: ProcessingContext, result: CompletionResultSet) {
             callback(parameters, context, result)
         }
     })
-    CompletionContributor.INSTANCE.addExplicitExtension(language, contributor, disposable)
+    languageExtension.addExplicitExtension(language, contributor, disposable)
 }
 
-static List<String> googleSuggestionsFor(String text) {
-    text = URLEncoder.encode(text, "UTF-8")
-    def json = "https://suggestqueries.google.com/complete/search?client=firefox&q=$text".toURL().text
-    new JsonSlurper().parseText(json)[1].toList()
+val gson = Gson()
+
+fun findSuggestionsFor(text: String): List<String> {
+    val encodedText = URLEncoder.encode(text, "UTF-8")
+    val json = URL("https://suggestqueries.google.com/complete/search?client=firefox&q=$encodedText").readText()
+    return (gson.fromJson(json, JsonArray::class.java).get(1) as JsonArray).map { it.asString }
+        .filter { !it.equals(text, ignoreCase = true) }
 }
 
-static String toCamelHumps(String s) {
-    def i = s.indexOf(" ")
-    if (i == -1) s
-    else {
-        def beforeSpace = s[0..<i]
-        def restOfString = (s.length() > i + 2 ? s[i + 2..-1] : "")
-        toCamelHumps(beforeSpace + s[i + 1].toUpperCase() + restOfString)
-    }
-}
+fun String.toCamelCase() =
+    split(" ").joinToString("") { word -> word.replaceFirstChar { it.titlecase() } }
 ```
